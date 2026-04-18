@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tern-ytdlp-service
+    env: node
+    plan: free
+    buildCommand: npm install && pip3 install yt-dlp
+    startCommand: node server.js
+    envVars:
+      - key: TERN_API_KEY
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+    healthCheckPath: /health
